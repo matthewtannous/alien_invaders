@@ -11,12 +11,15 @@ from button import Button
 from scoreboard import Scoreboard
 
 
+
 class AlienInvasion:
     """Overall class to manage game """
 
     def __init__(self):
         """initialize game, and create resources"""
         pygame.init()
+        pygame.mixer.init() #for sounds
+
         self.settings = Settings()
 
         self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height)) #surface: displayed game element
@@ -298,8 +301,6 @@ class AlienInvasion:
 
         # make the most recently drawn screen visible
         pygame.display.flip()
-
-
 
 
 if __name__ == '__main__':
