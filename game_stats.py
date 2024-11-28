@@ -8,12 +8,14 @@ class GameStats:
         self.reset_stats()
 
         self.game_active = False
-
-        with open('highscore.txt') as f:
-            try:
-                self.high_score = int(f.read())
-            except ValueError:
-                self.high_score = 0
+        try:
+            with open('highscore.txt') as f:
+                try:
+                    self.high_score = int(f.read())
+                except ValueError:
+                    self.high_score = 0
+        except FileNotFoundError:
+            self.high_score = 0
 
 
         #self.high_score = 0

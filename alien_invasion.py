@@ -10,7 +10,7 @@ from game_stats import GameStats
 from button import Button
 from scoreboard import Scoreboard
 
-
+import sound
 
 class AlienInvasion:
     """Overall class to manage game """
@@ -48,6 +48,12 @@ class AlienInvasion:
         self.hard_mode_button = Button(self, "hard mode  ")
         self.hard_mode_button.rect.midright = (self.settings.screen_width - 10, self.settings.screen_height/2)
         self.hard_mode_button.msg_image_rect.midright = (self.settings.screen_width - 10, self.settings.screen_height/2)
+
+        # if self.stats.game_active:
+        #     sound.start_background_music()
+
+        self.bg_image = pygame.transform.scale(pygame.image.load('images/hitler.jpg'), (self.settings.screen_width,
+                                                                                        self.settings.screen_height))
 
     def run_game(self):
         """Start main loop of the game"""
@@ -136,7 +142,7 @@ class AlienInvasion:
         elif event.key == pygame.K_q or event.key == pygame.K_ESCAPE:
             self.sb.save_high_score()
             sys.exit()
-        elif event.key == pygame.K_SPACE:
+        elif event.key == pygame.K_SPACE and self.stats.game_active: #could be done better
             self._fire_bullet()
         elif event.key == pygame.K_p:
             self._start_game()
@@ -144,8 +150,10 @@ class AlienInvasion:
 
     def _start_game(self):
         """starts new game"""
-        # reset game statistics
+        #sound.start_background_music()
 
+
+        # reset game statistics
         self.stats.reset_stats()
         sleep(0.5)
         self.stats.game_active = True
@@ -180,6 +188,7 @@ class AlienInvasion:
     def _fire_bullet(self):
         """Create a new bullet and add it to the bullets group"""
         if len(self.bullets) < self.settings.bullets_allowed:
+            sound.play_bullet_sound()
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
 
@@ -204,6 +213,7 @@ class AlienInvasion:
 
         if collisions:
             #print(collisions)
+            sound.play_alien_hit_sound() #alien sound
             for aliens in collisions.values(): #aliens is a list of all hit aliens
                 self.stats.score += self.settings.alien_points * len(aliens)
             self.sb.prep_score()
@@ -223,6 +233,7 @@ class AlienInvasion:
         # increase level
         self.stats.level += 1
         self.sb.prep_level()
+        print(self.settings.alien_points)
 
 
     def _check_fleet_edges(self):
@@ -285,6 +296,11 @@ class AlienInvasion:
         """update images on the screen, and flip to the new screen"""
         # Redraw the screen during each pass through the loop
         self.screen.fill(self.settings.bg_color)
+
+
+
+        #self.screen.blit(self.bg_image, self.screen.get_rect())
+
         self.ship.blitme()
 
         for bullet in self.bullets.sprites():
