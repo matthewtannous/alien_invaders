@@ -54,8 +54,8 @@ class AlienInvasion:
         # if self.stats.game_active:
         #     sound.start_background_music()
 
-        self.bg_image = pygame.transform.scale(pygame.image.load('images/hitler.jpg'), (self.settings.screen_width,
-                                                                                        self.settings.screen_height))
+        # self.bg_image = pygame.transform.scale(pygame.image.load('images/hitler.jpg'), (self.settings.screen_width,
+        #                                                                                 self.settings.screen_height))
 
     def run_game(self):
         """Start main loop of the game"""
