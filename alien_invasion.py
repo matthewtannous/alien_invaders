@@ -20,6 +20,8 @@ class AlienInvasion:
         pygame.init()
         pygame.mixer.init() #for sounds
 
+        #self.clock = pygame.time.Clock()
+
         self.settings = Settings()
 
         self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height)) #surface: displayed game element
@@ -64,6 +66,7 @@ class AlienInvasion:
                 self._update_bullets()
                 self._update_aliens()
             self._update_screen()
+            #self.clock.tick(300)
 
 
     def _create_fleet(self):

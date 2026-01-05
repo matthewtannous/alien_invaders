@@ -33,8 +33,8 @@ class Settings:
     def initialize_dynamic_settings(self):
         """initialize settings that change throughout the game"""
 
-        self.ship_speed = .8
-        self.bullet_speed = 1
+        self.ship_speed = .85
+        self.bullet_speed = 1.3
         self.alien_speed = 1.0
 
         #fleet direction is 1 for right, -1 for left
@@ -45,9 +45,9 @@ class Settings:
 
     def initialize_easy_mode_dynamic_settings(self):
         """initialize settings that change for easy mode """
-        self.ship_speed = .7
-        self.bullet_speed = 1
-        self.alien_speed = .7
+        self.ship_speed = 1
+        self.bullet_speed = 1.4
+        self.alien_speed = .75
 
         # fleet direction is 1 for right, -1 for left
         self.fleet_direction = 1
@@ -58,9 +58,9 @@ class Settings:
 
     def initialize_hard_mode_settings(self):
         """"initialize settings for hard mode"""
-        self.ship_speed = 1
-        self.bullet_speed = 1
-        self.alien_speed = 2
+        self.ship_speed = 1.2
+        self.bullet_speed = 2
+        self.alien_speed = 1.25
 
         # fleet direction is 1 for right, -1 for left
         self.fleet_direction = 1
